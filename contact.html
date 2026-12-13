@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Velto Studios</title>
+<title>Start a project — Velto Studios</title>
+<meta name="description" content="Tell Velto Studios about your project. Qualified enquiries get a booking link for a short discovery call.">
 <style>
 body{font-family:Segoe UI,system-ui,sans-serif;margin:0;background:#f4f6f9;color:#14213D}
 main{max-width:640px;margin:40px auto;padding:0 18px 60px}
@@ -11,32 +12,55 @@ main{max-width:640px;margin:40px auto;padding:0 18px 60px}
 h1{font-size:24px} label{display:block;margin:12px 0 4px;font-size:14px}
 input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b9c4d1;border-radius:6px;font-size:15px;box-sizing:border-box}
 button{background:#0E7C7B;color:#fff;border:none;border-radius:6px;padding:11px 18px;font-size:15px;cursor:pointer;margin-top:16px}
+.bookbtn{display:inline-block;background:#14213D;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;margin-top:14px}
 .error{color:#b42318;font-size:14px;min-height:20px}
 .ok{color:#146c2e;font-size:15px}
 .hp{position:absolute;left:-9999px;top:-9999px}
+.row{display:flex;gap:10px}.row>div{flex:1}
 </style>
 </head>
 <body>
 <main>
   <div class="card">
     <h1>Start a project</h1>
-    <p>Tell us about your project. We reply from Velto Studios with next steps and a scoped estimate.</p>
+    <p>One minute. We score every enquiry and reply within one working day. Qualified projects get a booking link for a short discovery call.</p>
     <form id="leadForm">
       <label for="company">Company *</label>
       <input id="company" required maxlength="200">
-      <label for="contact_name">Your name</label>
-      <input id="contact_name">
-      <label for="contact_email">Work email</label>
-      <input id="contact_email" type="email">
-      <label for="country">Country</label>
-      <input id="country" placeholder="e.g. United States">
-      <label for="service_fit">What do you need built?</label>
-      <select id="service_fit">
+      <div class="row">
+        <div><label for="contact_name">Your name</label><input id="contact_name"></div>
+        <div><label for="contact_email">Work email *</label><input id="contact_email" type="email" required></div>
+      </div>
+      <div class="row">
+        <div><label for="country">Country</label><input id="country" placeholder="e.g. United States"></div>
+        <div><label for="currency">Budget currency</label>
+          <select id="currency"><option>USD</option><option>EUR</option></select></div>
+      </div>
+      <label for="service_fit">Service needed *</label>
+      <select id="service_fit" required>
         <option>Web app</option><option>Mobile app</option><option>AI assistant / automation</option>
-        <option>API integration</option><option>Data / dashboard</option><option>Maintenance</option><option>Other</option>
+        <option>API integration</option><option>Data / dashboard</option><option>Maintenance</option><option>Not sure yet</option>
       </select>
-      <label for="notes">Project brief</label>
-      <textarea id="notes" rows="5" placeholder="What should it do, for whom, and by when?"></textarea>
+      <div class="row">
+        <div><label for="budget_band">Budget for this first project *</label>
+          <select id="budget_band" required>
+            <option value="Under $600">Under $600</option>
+            <option value="$600-$1,500">$600 – $1,500</option>
+            <option value="$1,500-$5,000">$1,500 – $5,000</option>
+            <option value="$5,000+">$5,000+</option>
+          </select></div>
+        <div><label for="timeline">Timeline *</label>
+          <select id="timeline" required>
+            <option>Within 2 weeks</option><option>2-4 weeks</option><option>1-3 months</option><option>Just exploring</option>
+          </select></div>
+      </div>
+      <label for="decision_role">Your role in the decision *</label>
+      <select id="decision_role" required>
+        <option>I own the budget</option><option>I decide with a partner or team</option>
+        <option>I recommend, someone else decides</option><option>Just researching</option>
+      </select>
+      <label for="problem">The problem, in your words *</label>
+      <textarea id="problem" rows="4" required minlength="20" placeholder="What manual work eats your week, or what do you need launched? (20+ characters)"></textarea>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:normal">
         <input id="consent" type="checkbox" required style="width:auto;margin-top:3px">
         <span>I agree that Velto Studios may contact me about this enquiry and store these details in its CRM. *</span>
@@ -44,28 +68,36 @@ button{background:#0E7C7B;color:#fff;border:none;border-radius:6px;padding:11px 
       <input id="hp_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="error" id="formError"></div>
       <div class="ok" id="formOk"></div>
+      <div id="bookingWrap"></div>
       <button type="submit">Send enquiry</button>
     </form>
-    <p><a href="index.html">Back to Velto Studios home</a></p>
+    <p><a href="index.html">Back to Velto Studios home</a> · <a href="privacy.html">Privacy</a></p>
   </div>
 </main>
 <script>
 var SUPABASE_URL = "https://xwrppyejkdfodtvpjwva.supabase.co";
 var ANON_KEY = "sb_publishable_U32LlG621XrUFhYtrP_MOw_XoyyxsVh";
 var INTAKE_TOKEN = "velto_intake__MjZiQaIHOa57RXdQvp1pSTHWdiSFgAXeXxA9yWn-fM";
+var BOOKING_URL = "";
 document.getElementById("leadForm").addEventListener("submit", function(e){
   e.preventDefault();
   var err = document.getElementById("formError"); err.textContent = "";
   document.getElementById("formOk").textContent = "";
+  document.getElementById("bookingWrap").innerHTML = "";
+  var band = document.getElementById("budget_band").value;
   var body = {
     p_token: INTAKE_TOKEN,
     p_company: document.getElementById("company").value.trim(),
     p_contact_name: document.getElementById("contact_name").value.trim() || null,
     p_contact_email: document.getElementById("contact_email").value.trim() || null,
     p_country: document.getElementById("country").value.trim() || null,
+    p_currency: document.getElementById("currency").value,
+    p_budget_band: band,
+    p_timeline: document.getElementById("timeline").value,
+    p_decision_role: document.getElementById("decision_role").value,
+    p_problem: document.getElementById("problem").value.trim(),
     p_service_fit: document.getElementById("service_fit").value,
     p_source: "website",
-    p_notes: document.getElementById("notes").value.trim() || null,
     p_honeypot: document.getElementById("hp_website").value || null
   };
   fetch(SUPABASE_URL + "/rest/v1/rpc/submit_lead", {
@@ -74,7 +106,14 @@ document.getElementById("leadForm").addEventListener("submit", function(e){
     body: JSON.stringify(body)
   }).then(function(r){
     if (!r.ok) throw new Error("Submission failed (" + r.status + "). Please email us instead.");
-    document.getElementById("formOk").textContent = "Thank you — we received your enquiry and will reply shortly.";
+    if (band.indexOf("Under") === 0) {
+      document.getElementById("formOk").textContent = "Thank you. Your budget band is below the smallest project we take on, so we are not the right fit this time — we wish you well with your project.";
+    } else {
+      document.getElementById("formOk").textContent = "Thank you — we received your enquiry and will reply within one working day.";
+      if (BOOKING_URL && BOOKING_URL.indexOf("http") === 0) {
+        document.getElementById("bookingWrap").innerHTML = "<a class='bookbtn' href='" + BOOKING_URL + "' target='_blank' rel='noopener'>Book a short discovery call</a>";
+      }
+    }
     e.target.reset();
   }).catch(function(ex){ err.textContent = ex.message; });
 });
