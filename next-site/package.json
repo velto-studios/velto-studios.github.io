@@ -1,0 +1,22 @@
+{
+  "name": "velto-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velto Studios website - Next.js source. Static export is published to this repo root for GitHub Pages.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:site": "node scripts/build-site.mjs"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

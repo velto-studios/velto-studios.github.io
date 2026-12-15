@@ -1,0 +1,5 @@
+next-site/node_modules/
+next-site/.next/
+next-site/out/
+next-site/next-env.d.ts
+.playwright-mcp/
