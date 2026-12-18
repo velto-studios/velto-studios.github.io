@@ -12,7 +12,6 @@ export const BOOKING_URL = "";
 
 export const COMPANY_EMAIL = "sparkstudios763@gmail.com";
 
-// Owner-supplied 2026-12-18 as +91 884027437 (9 digits given; confirm the full
-// 10-digit mobile before this link is published, wa.me needs every digit).
+// Owner-confirmed full mobile 2026-12-18 (+91, 10 digits).
 export const WHATSAPP_URL =
-  "https://wa.me/91884027437?text=Hello%20Velto%20Studios%2C%20I%20want%20to%20discuss%20a%20project.";
+  "https://wa.me/918840274337?text=Hello%20Velto%20Studios%2C%20I%20want%20to%20discuss%20a%20project.";
