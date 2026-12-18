@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OptInForm from "@/components/OptInForm";
+import { WHATSAPP_URL } from "@/lib/site-config";
 
 const SERVICES = [
   {
@@ -74,6 +75,9 @@ export default function HomePage() {
             <Link className="btn secondary" href="#how">
               See how the sprint works
             </Link>
+            <a className="btn secondary" href={WHATSAPP_URL}>
+              Message Velto Studios on WhatsApp
+            </a>
           </div>
           <p className="hero-note">
             You work with one named point of contact from scope to handover. We reply to every
@@ -334,7 +338,10 @@ export default function HomePage() {
           </p>
           <Link className="btn" href="/contact">
             Start your project
-          </Link>
+          </Link>{" "}
+          <a className="btn secondary" href={WHATSAPP_URL}>
+            Message Velto Studios on WhatsApp
+          </a>
         </div>
       </section>
     </>

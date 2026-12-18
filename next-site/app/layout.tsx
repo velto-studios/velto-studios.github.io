@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
-import { COMPANY_EMAIL } from "@/lib/site-config";
+import { COMPANY_EMAIL, WHATSAPP_URL } from "@/lib/site-config";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -84,6 +84,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>
               Velto Studios LLP · Kanpur, India ·{" "}
               <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+            </p>
+            <p>
+              <a href={WHATSAPP_URL}>Message Velto Studios on WhatsApp</a> ·{" "}
+              <a href={`mailto:${COMPANY_EMAIL}`}>Email Velto Studios</a>
             </p>
             <p>
               <Link href="/privacy">Privacy</Link> · <Link href="/contact">Contact</Link>
