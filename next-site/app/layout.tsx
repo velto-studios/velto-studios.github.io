@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
+import FloatCta from "@/components/FloatCta";
 import Pointer from "@/components/Pointer";
 import ScrollFx from "@/components/ScrollFx";
 import { COMPANY_EMAIL, WHATSAPP_URL } from "@/lib/site-config";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main>{children}</main>
         <Pointer />
+        <FloatCta />
         <ScrollFx />
 
         <a className="wa-float" href={WHATSAPP_URL} aria-label="Message Velto Studios LLP on WhatsApp">

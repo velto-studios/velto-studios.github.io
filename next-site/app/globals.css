@@ -339,7 +339,12 @@ section.block.alt { background: #eef3f9; }
     text-decoration: none;
     font-weight: 700;
     font-size: 15px;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.18s ease;
   }
+  .wa-float.is-on { opacity: 1; transform: none; pointer-events: auto; }
   .wa-float:hover { background: var(--accent-dark); }
   body { padding-bottom: 74px; }
   .hero h1 { font-size: clamp(32px, 8.6vw, 44px); }
