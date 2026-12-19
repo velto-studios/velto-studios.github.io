@@ -159,6 +159,7 @@ h2.section-title { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin
   max-width: 720px;
 }
 label.field { display: block; margin: 16px 0 4px; font-size: 15px; font-weight: 600; }
+input:not([type]),
 input[type="text"],
 input[type="email"],
 select,

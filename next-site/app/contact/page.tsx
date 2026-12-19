@@ -107,6 +107,7 @@ export default function ContactPage() {
           </label>
           <input
             id="company"
+            type="text"
             required
             maxLength={200}
             value={company}
@@ -118,7 +119,7 @@ export default function ContactPage() {
               <label className="field" htmlFor="contact_name">
                 Your name
               </label>
-              <input id="contact_name" value={contactName} onChange={(e) => setContactName(e.target.value)} />
+              <input id="contact_name" type="text" value={contactName} onChange={(e) => setContactName(e.target.value)} />
             </div>
             <div>
               <label className="field" htmlFor="contact_email">
@@ -141,6 +142,7 @@ export default function ContactPage() {
               </label>
               <input
                 id="country"
+                type="text"
                 placeholder="e.g. United States"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
