@@ -63,9 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <nav className="site-nav" aria-label="Main">
-              <Link href="/#services">Services</Link>
-              <Link href="/#offer">Launch Sprint</Link>
-              <Link href="/#how">How it works</Link>
+              <Link className="nav-hide-sm" href="/#services">Services</Link>
+              <Link className="nav-hide-sm" href="/#offer">Launch Sprint</Link>
+              <Link className="nav-hide-sm" href="/#how">How it works</Link>
               <Link href="/#work">Work</Link>
               <Link href="/#faq">FAQ</Link>
               <Link className="nav-cta" href="/contact">Start a project</Link>
