@@ -88,7 +88,7 @@ const SERVICES = [
 ];
 
 const STATS = [
-  { n: 50, suffix: "+", l: "clients served" },
+  { n: 50, suffix: "+", l: "clients the founder has worked with" },
   { n: 8, suffix: "", l: "partners and teams" },
   { n: 2, suffix: "", l: "working demos" },
   { n: 1, suffix: "", l: "working day to reply" },
