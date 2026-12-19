@@ -688,6 +688,8 @@ section.block.alt { background: #eef3f9; }
 .close-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .close-form { margin-top: 54px; padding-top: 34px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .close-form p { color: #c7d4e6; margin: 0 0 14px; }
+.close-form .form-ok { color: #8ce8b4; }
+.close-form .form-ok a { color: #8ce8b4; text-decoration-color: rgba(140, 232, 180, 0.5); }
 
 @media (max-width: 980px) {
   .block { padding: 78px 0; }
