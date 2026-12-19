@@ -50,8 +50,8 @@ function makeSlab(side: -1 | 1): Slab {
   const dots = new THREE.Points(
     dotGeom,
     new THREE.PointsMaterial({
-      color: 0x7fe0dd,
-      size: 0.045,
+      color: 0xFF6B7E,
+      size: 0.052,
       transparent: true,
       opacity: 0.95,
       sizeAttenuation: true,
@@ -59,7 +59,7 @@ function makeSlab(side: -1 | 1): Slab {
   );
   const lines = new THREE.LineSegments(
     lineGeom,
-    new THREE.LineBasicMaterial({ color: 0x39a9a6, transparent: true, opacity: 0.52 })
+    new THREE.LineBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.2 })
   );
 
   const group = new THREE.Group();
@@ -90,7 +90,7 @@ export default function HeroScene() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0.4, 7.6);
+    camera.position.set(0, 0.3, 6.6);
     camera.lookAt(0, 0, 0);
 
     const left = makeSlab(-1);

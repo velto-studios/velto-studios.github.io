@@ -65,7 +65,8 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow">Software · AI automation · Social media marketing</p>
             <h1>
-              We find where you <span className="mark">lose customers</span>. Then we build the fix.
+              We find where you{" "}
+              <span className="mark">lose customers.</span> Then we build the fix.
             </h1>
             <p className="lede">
               Velto Studios LLP is a growth studio that ships. We start with the leak — the enquiry
@@ -100,6 +101,11 @@ export default function HomePage() {
           <h2 className="section-title big">
             Most small businesses do not have a marketing problem. They have a leak.
           </h2>
+          <div className="gap-rule" aria-hidden="true">
+            <i className="gap-rule-a" />
+            <b />
+            <i className="gap-rule-b" />
+          </div>
           <p className="section-intro">
             You already paid to attract the customer. Then something in the business loses them: an
             enquiry nobody answered, a form that failed silently, a quote that took three days. None of
