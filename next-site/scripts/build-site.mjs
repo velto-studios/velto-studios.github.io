@@ -2,7 +2,7 @@
 // which is what GitHub Pages serves for velto-studios.github.io.
 // Usage: npm install (first time), then npm run build:site
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,4 +29,12 @@ for (const name of ["_next", "index.html", "contact.html", "privacy.html", "404.
 }
 cpSync(outDir, repoRoot, { recursive: true, force: true });
 writeFileSync(join(repoRoot, ".nojekyll"), "");
+
+// Serve /contact/ and /privacy/ as well as /contact and /privacy, so a trailing
+// slash never lands on a 404.
+for (const name of ["contact", "privacy"]) {
+  const dir = join(repoRoot, name);
+  mkdirSync(dir, { recursive: true });
+  cpSync(join(repoRoot, `${name}.html`), join(dir, "index.html"));
+}
 console.log(`Published static export from ${outDir} to ${repoRoot}`);

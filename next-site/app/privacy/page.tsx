@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="container">
+    <div className="container legal">
       <div className="page-head">
         <h1>Privacy</h1>
         <p>Velto Studios LLP (Kanpur, India) respects your privacy. This page explains what this website collects.</p>

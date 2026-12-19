@@ -93,10 +93,11 @@ export default function ContactPage() {
   return (
     <div className="container">
       <div className="page-head">
-        <h1>Start a project</h1>
+        <p className="eyebrow dark">Start a project</p>
+        <h1>Tell us what you are building.</h1>
         <p>
           You answer eight questions in about a minute. We score every enquiry for fit, and we reply
-          within one working day. Qualified projects see a booking link on this page.
+          within one working day with the next step.
         </p>
       </div>
 
