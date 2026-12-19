@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "What Velto Studios LLP collects through this website's contact form, why, and how to reach us about your data.",
+    "What Velto Studios collects through this website's contact form, why, and how to reach us about your data.",
 };
 
 export default function PrivacyPage() {
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <div className="container legal">
       <div className="page-head">
         <h1>Privacy</h1>
-        <p>Velto Studios LLP (Kanpur, India) respects your privacy. This page explains what this website collects.</p>
+        <p>Velto Studios (Kanpur, India) respects your privacy. This page explains what this website collects.</p>
       </div>
       <h2>What we collect</h2>
       <p>

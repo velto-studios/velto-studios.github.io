@@ -331,7 +331,7 @@ export default function HomePage() {
               <span className="hl">Then we build the fix.</span>
             </h1>
             <p className="lede">
-              Velto Studios LLP is a growth studio that ships. We start with the leak, the enquiry
+              Velto Studios is a growth studio that ships. We start with the leak, the enquiry
               nobody answered or the follow-up nobody owns, then build the first working version of the
               fix in one fixed-price sprint.
             </p>

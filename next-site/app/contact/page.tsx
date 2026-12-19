@@ -224,7 +224,7 @@ export default function ContactPage() {
               onChange={(e) => setConsent(e.target.checked)}
             />
             <span>
-              I agree that Velto Studios LLP may contact me about this enquiry and store these details in
+              I agree that Velto Studios may contact me about this enquiry and store these details in
               its CRM. *
             </span>
           </label>
@@ -260,7 +260,7 @@ export default function ContactPage() {
           </button>
         </form>
         <p style={{ marginTop: 22 }}>
-          <Link href="/">Back to Velto Studios LLP home</Link> · <Link href="/privacy">Privacy</Link>
+          <Link href="/">Back to Velto Studios home</Link> · <Link href="/privacy">Privacy</Link>
         </p>
       </div>
     </div>
