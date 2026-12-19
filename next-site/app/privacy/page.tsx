@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: "Privacy",
   description:
     "What Velto Studios collects through this website's contact form, why, and how to reach us about your data.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy — Velto Studios",
+    description:
+      "What Velto Studios collects through this website's contact form, why, and how to reach us about your data.",
+    url: "/privacy",
+    siteName: "Velto Studios",
+    type: "website",
+  },
 };
 
 export default function PrivacyPage() {

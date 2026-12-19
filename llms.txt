@@ -1,0 +1,16 @@
+# Velto Studios
+
+> Velto Studios is a growth studio that finds where a business loses customers, then builds the working fix in one fixed-price sprint: web apps, AI assistants, automations, integrations and dashboards.
+
+Velto Studios works from Kanpur, India with clients in the US, UK, EU, Canada, Australia, UAE and Singapore. Engagements start with one fixed-price sprint; the written scope and price are approved before work begins, and the client owns the code and the data.
+
+## Pages
+
+- [Home](https://velto-studios.github.io/): what the studio does, how a sprint runs, the six kinds of work, and answers to common questions.
+- [Start a project](https://velto-studios.github.io/contact): the enquiry form (company, contact, service, budget band, timeline, the problem in the client's words).
+- [Privacy](https://velto-studios.github.io/privacy): what the site collects and why.
+
+## Contact
+
+- Email: sparkstudios763@gmail.com
+- Enquiries: https://velto-studios.github.io/contact

@@ -18,12 +18,22 @@ export const metadata: Metadata = {
   },
   description:
     "Velto Studios is a growth studio that ships: we find where your business loses customers, then build the working fix in one fixed-price sprint. Web apps, AI assistants and automations for businesses in the US, UK, EU, Canada, Australia, UAE and Singapore.",
+  alternates: { canonical: "https://velto-studios.github.io/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Velto Studios — we find where you lose customers, then build the fix",
     description: "Launch weeks earlier than hiring. You approve the written scope, and we hand you a tested milestone.",
     type: "website",
     url: "https://velto-studios.github.io/",
+    siteName: "Velto Studios",
+    locale: "en_GB",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Velto Studios" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Velto Studios — we find where you lose customers, then build the fix",
+    description: "Launch weeks earlier than hiring. You approve the written scope, and we hand you a tested milestone.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
@@ -35,18 +45,78 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+const SITE = "https://velto-studios.github.io";
+
+// One graph, referenced by @id so the FAQ and page nodes can point at it.
 const orgJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Velto Studios",
-  url: "https://velto-studios.github.io/",
-  email: COMPANY_EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kanpur",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "IN",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "Velto Studios",
+      alternateName: "Velto",
+      url: `${SITE}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${SITE}/og-image.png`,
+      email: COMPANY_EMAIL,
+      description:
+        "A growth studio that finds where a business loses customers and builds the working fix in one fixed-price sprint: web apps, AI assistants, automations and integrations.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kanpur",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+      areaServed: ["US", "GB", "EU", "CA", "AU", "AE", "SG"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: COMPANY_EMAIL,
+        url: `${SITE}/contact`,
+        availableLanguage: ["en"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "Velto Studios",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE}/#service`,
+      name: "Velto Studios",
+      url: `${SITE}/`,
+      parentOrganization: { "@id": `${SITE}/#organization` },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Velto Studios services",
+        itemListElement: [
+          "AI assistants & automation",
+          "Websites & web apps",
+          "Mobile apps",
+          "Integrations & dashboards",
+          "Social media marketing",
+          "Maintenance",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name,
+            provider: { "@id": `${SITE}/#organization` },
+          },
+        })),
+      },
+    },
+  ],
 };
 
 const SERVICE_LINKS = [
