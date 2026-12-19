@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>CHAURAHA — a village horror game</title>
+<meta name="description" content="A short first-person horror game set at a village crossroads after midnight. Free to play in your browser. By Velto Studios." />
+<meta property="og:title" content="CHAURAHA — a village horror game" />
+<meta property="og:description" content="Every village has a crossroads. After midnight, it belongs to something else. Free in your browser." />
+  <script type="module" crossorigin src="./assets/index-DRYE-7YK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-TgypZumb.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="cap"></canvas>
+
+<!-- title -->
+<div id="title" class="overlay">
+  <div class="panel">
+    <div class="kicker">A VELTO STUDIOS GAME</div>
+    <h1>CHAURAHA</h1>
+    <div class="sub">चौराहा · the crossroads</div>
+    <p class="tag">Every village has a crossroads.<br/>After midnight, it belongs to something else.</p>
+    <button id="startBtn">Enter the village</button>
+    <div class="keys">
+      <span><b>WASD</b> move</span><span><b>MOUSE</b> look</span><span><b>SHIFT</b> run</span>
+      <span><b>F</b> light diya / take kerosene</span><span><b>Q</b> dim the lamp</span><span><b>M</b> mute</span>
+    </div>
+    <div class="touchKeys">Drag left to move. Drag right to look. Tap the action when it appears.</div>
+    <p class="brief">Light five diyas and return to the shrine at the crossroads.<br/>
+    The lamp keeps it back. The lamp also burns.</p>
+    <p class="credits">Built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT),
+      <a href="https://github.com/pmndrs/postprocessing" target="_blank" rel="noopener">postprocessing</a> (Zlib),
+      <a href="https://github.com/jwagner/simplex-noise.js" target="_blank" rel="noopener">simplex-noise</a> (MIT).
+      Sound synthesised in-browser. <a href="./licenses/">Third-party licenses</a>.</p>
+  </div>
+</div>
+
+<!-- hud -->
+<div id="hud">
+  <div class="hudTop">
+    <div class="diya"><span class="flameDot"></span>DIYA <b id="diyaCount">0/5</b></div>
+  </div>
+  <div class="oilWrap"><div class="oilLabel">KEROSENE</div><div class="oilBar"><div id="oilFill"></div></div></div>
+  <div id="prompt"></div>
+  <button id="touchAction" type="button" hidden></button>
+  <div id="brand">@velto_studios</div>
+</div>
+
+<div id="stick"><div id="knob"></div></div>
+
+<!-- reel overlays -->
+<div id="hook"></div>
+<div id="titlecard">
+  <div class="kicker">A VELTO STUDIOS GAME</div>
+  <h1>CHAURAHA</h1>
+  <div class="sub">चौराहा</div>
+  <div class="cta">PLAY FREE IN YOUR BROWSER</div>
+  <div class="handle">@velto_studios</div>
+</div>
+
+<!-- end states -->
+<div id="dead" class="overlay endstate">
+  <div class="panel">
+    <h2>It found you.</h2>
+    <p class="tag">The lamp went out on the wrong side of the crossroads.</p>
+    <button id="retryBtn">Try again</button>
+  </div>
+</div>
+<div id="win" class="overlay endstate">
+  <div class="panel">
+    <h2>The crossroads is lit.</h2>
+    <p class="tag">For tonight.</p>
+    <button id="againBtn">Play again</button>
+  </div>
+</div>
+
+</body>
+</html>
