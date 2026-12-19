@@ -12,6 +12,15 @@ export const BOOKING_URL = "";
 
 export const COMPANY_EMAIL = "sparkstudios763@gmail.com";
 
+// Apps Script web app (deployed "execute as me", access "Anyone") that emails
+// sparkstudios763@gmail.com a notification for every enquiry. Public by design:
+// it can only send a fixed-format email to the owner. The contact form calls it
+// fire-and-forget AFTER the Supabase insert succeeds, so a notification failure
+// never affects the visitor.
+export const NOTIFY_URL =
+  "https://script.google.com/macros/s/AKfycbyl7VA4xtcEqiO9wR0_sAIue-xrFWBzyQmzhr1KincxQZ2t08awG_i2_BESrimjxQgs/exec";
+
+
 // Owner-confirmed full mobile 2026-12-18 (+91, 10 digits).
 export const WHATSAPP_URL =
   "https://wa.me/918840274337?text=Hello%20Velto%20Studios%2C%20I%20want%20to%20discuss%20a%20project.";

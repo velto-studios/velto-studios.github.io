@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ANON_KEY, BOOKING_URL, INTAKE_TOKEN, SUPABASE_URL } from "@/lib/site-config";
+import { ANON_KEY, BOOKING_URL, INTAKE_TOKEN, NOTIFY_URL, SUPABASE_URL } from "@/lib/site-config";
 
 const BUDGET_BANDS = ["Under $600", "$600-$1,500", "$1,500-$5,000", "$5,000+"] as const;
 const TIMELINES = ["Within 2 weeks", "2-4 weeks", "1-3 months", "Just exploring"] as const;
@@ -22,6 +22,30 @@ const SERVICES = [
   "Maintenance",
   "Not sure yet",
 ] as const;
+
+// Fire-and-forget enquiry notification. Runs after a successful Supabase insert,
+// is never awaited, and swallows every failure: the visitor's confirmation must
+// not depend on the mail web app being reachable.
+function notifyEnquiry(payload: {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+  ts: string;
+}) {
+  try {
+    if (!NOTIFY_URL.startsWith("https://")) return;
+    void fetch(NOTIFY_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  } catch {
+    /* a notification failure must never break the form */
+  }
+}
 
 export default function ContactPage() {
   const [company, setCompany] = useState("");
@@ -69,6 +93,21 @@ export default function ContactPage() {
         body: JSON.stringify(body),
       });
       if (!r.ok) throw new Error(`Submission failed (${r.status}). Please email us instead.`);
+      notifyEnquiry({
+        name: contactName.trim() || "(not given)",
+        email: contactEmail.trim() || "(not given)",
+        company: company.trim() || "(not given)",
+        message: [
+          problem.trim(),
+          "",
+          `Service: ${serviceFit}`,
+          `Budget: ${budgetBand}`,
+          `Timeline: ${timeline}`,
+          `Decision role: ${decisionRole}`,
+          `Country: ${country.trim() || "(not given)"}`,
+        ].join("\n"),
+        ts: new Date().toISOString(),
+      });
       if (budgetBand.startsWith("Under")) {
         setOk(
           "Thank you. Your budget band is below the smallest project we take on, so we are not the right fit this time — we wish you well with your project."
