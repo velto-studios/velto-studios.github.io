@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OptInForm from "@/components/OptInForm";
+import HeroVisual from "@/components/HeroVisual";
 import { WHATSAPP_URL } from "@/lib/site-config";
 
 const SERVICES = [
@@ -60,31 +61,82 @@ export default function HomePage() {
   return (
     <>
       <div className="hero">
-        <div className="container">
-          <p className="eyebrow">Software · AI automation · Social media marketing</p>
-          <h1>Launch your first version in weeks, not months.</h1>
-          <p className="lede">
-            We build the first working version of your web app, AI assistant or automation in one
-            fixed-price sprint. You approve the written scope first, and we hand you a tested milestone
-            you can launch.
-          </p>
-          <div className="hero-actions">
-            <Link className="btn" href="/contact">
-              Start your project
-            </Link>
-            <Link className="btn secondary" href="#how">
-              See how the sprint works
-            </Link>
-            <a className="btn secondary" href={WHATSAPP_URL}>
-              Message Velto Studios on WhatsApp
-            </a>
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">Software · AI automation · Social media marketing</p>
+            <h1>
+              We find where you <span className="mark">lose customers</span>. Then we build the fix.
+            </h1>
+            <p className="lede">
+              Velto Studios LLP is a growth studio that ships. We start with the leak — the enquiry
+              nobody answered, the follow-up nobody owns — then build the first working version of the
+              fix in one fixed-price sprint. You approve the written scope before we build.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn" href="/contact">
+                Start your project
+              </Link>
+              <a className="btn whatsapp" href={WHATSAPP_URL}>
+                Message us on WhatsApp
+              </a>
+              <Link className="btn secondary" href="#how">
+                See how the sprint works
+              </Link>
+            </div>
+            <p className="hero-note">
+              You work with one named point of contact from scope to handover. We reply to every
+              qualified enquiry within one working day.
+            </p>
           </div>
-          <p className="hero-note">
-            You work with one named point of contact from scope to handover. We reply to every
-            qualified enquiry within one working day.
-          </p>
+          <div className="hero-visual">
+            <HeroVisual />
+          </div>
         </div>
       </div>
+
+      <section className="block gap-block" id="the-gap">
+        <div className="container">
+          <p className="eyebrow dark">The problem we are hired for</p>
+          <h2 className="section-title big">
+            Most small businesses do not have a marketing problem. They have a leak.
+          </h2>
+          <p className="section-intro">
+            You already paid to attract the customer. Then something in the business loses them: an
+            enquiry nobody answered, a form that failed silently, a quote that took three days. None of
+            it shows up in a marketing report, and all of it costs money you have already spent.
+          </p>
+          <div className="grid signal-grid">
+            <div className="card signal-card">
+              <span className="sig">01</span>
+              <h3>Enquiries that go nowhere</h3>
+              <p>
+                Forms that fail, messages that sit unread, bookings that never reach a calendar. The
+                customer assumes you did not want the work.
+              </p>
+            </div>
+            <div className="card signal-card">
+              <span className="sig">02</span>
+              <h3>Work that eats a person’s week</h3>
+              <p>
+                Quotes, invoices, follow-ups and reports done by hand, every week, by someone whose
+                time is the most expensive in the business.
+              </p>
+            </div>
+            <div className="card signal-card">
+              <span className="sig">03</span>
+              <h3>Decisions made without numbers</h3>
+              <p>
+                Nobody can say where enquiries drop off or what a customer is worth, so every fix is a
+                guess and every guess costs a quarter.
+              </p>
+            </div>
+          </div>
+          <p className="gap-close">
+            Fixing that is engineering work, not campaign work. That is why the sprint starts with the
+            leak and not with a service list.
+          </p>
+        </div>
+      </section>
 
       <section className="block" id="fit">
         <div className="container">
@@ -215,7 +267,7 @@ export default function HomePage() {
             You pick the outcome you need. We name the problem each service solves, because a service
             list without a problem does not help you choose.
           </p>
-          <div className="grid">
+          <div className="grid services">
             {SERVICES.map((s) => (
               <div className="card" key={s.title}>
                 <h3>{s.title}</h3>
@@ -240,6 +292,9 @@ export default function HomePage() {
                 We built an assistant that answers questions from source documents and cites the source
                 for each answer. You see this demo live on your discovery call.
               </p>
+              <div className="live-bars" aria-hidden="true">
+                <i /><i /><i /><i /><i /><i />
+              </div>
             </div>
             <div className="card">
               <h3>Browser-based map project</h3>
@@ -247,6 +302,9 @@ export default function HomePage() {
                 We built a browser-based map workflow for a product team, with the admin screens the
                 team runs each day. You see this demo live on your discovery call.
               </p>
+              <div className="live-bars map" aria-hidden="true">
+                <i /><i /><i /><i /><i /><i />
+              </div>
             </div>
           </div>
         </div>
