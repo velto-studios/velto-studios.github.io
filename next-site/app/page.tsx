@@ -37,28 +37,24 @@ const STEPS = [
   },
 ];
 
-const WORK = [
+const GAME = {
+  n: "01",
+  name: "CHAURAHA, a browser game",
+  body: "A first-person horror game set at a village crossroads after midnight. Free to play, runs in the browser, nothing to install. Built with three.js.",
+  tag: "Play it now, free",
+  href: "/chauraha/",
+};
+
+// Work a visitor cannot open. One line each, no screenshot: a playable game
+// beside two things nobody can touch makes the playable one look like the exception.
+const WORK_LINES = [
   {
-    n: "01",
     name: "Document Q&A assistant",
-    body: "An assistant that answers questions from a business's own documents and cites the source for every answer. Built as a working demo, not a mockup.",
-    tag: "Walked through on your call",
-    shot: "assistant" as const,
+    body: "Answers questions from a business's own documents and cites the source for every answer.",
   },
   {
-    n: "02",
     name: "Browser-based map project",
-    body: "A map workflow built for a product team, with the admin screens the team runs every day. It runs in the browser with no install.",
-    tag: "Walked through on your call",
-    shot: "map" as const,
-  },
-  {
-    n: "03",
-    name: "CHAURAHA, a browser game",
-    body: "A first-person horror game set at a village crossroads after midnight. Free to play, runs in the browser, nothing to install. Built with three.js.",
-    tag: "Play it now, free",
-    href: "/chauraha/",
-    shot: "game" as const,
+    body: "A map workflow with the admin screens a team runs every day, in the browser, no install.",
   },
 ];
 
@@ -468,31 +464,34 @@ export default function HomePage() {
             <h2 className="display">Built, running, and open to inspection.</h2>
             <p className="section-intro">
               We name clients and publish numbers only with written permission, so we show you the
-              work itself. One of these you can play in your browser right now, and we walk you
-              through the rest on your call.
+              work itself. The game below runs in your browser right now. The rest we walk you
+              through on your call.
             </p>
           </div>
           <div className="work-list">
-            {WORK.map((w, i) => (
-              <article className={`work-panel${i % 2 === 1 ? " rev" : ""}`} key={w.name}>
-                <div className="work-body">
-                  <span className="work-n">{w.n}</span>
-                  <h3>{w.name}</h3>
-                  <p>{w.body}</p>
-                  {"href" in w && w.href ? (
-                    <a className="btn work-play" href={w.href}>
-                      Play CHAURAHA
-                      <svg className="arw" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" />
-                      </svg>
-                    </a>
-                  ) : null}
-                  <span className="work-tag">{w.tag}</span>
-                </div>
-                <WorkShot kind={w.shot} />
-              </article>
-            ))}
+            <article className="work-panel">
+              <div className="work-body">
+                <span className="work-n">{GAME.n}</span>
+                <h3>{GAME.name}</h3>
+                <p>{GAME.body}</p>
+                <a className="btn work-play" href={GAME.href}>
+                  Play CHAURAHA
+                  <svg className="arw" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" />
+                  </svg>
+                </a>
+                <span className="work-tag">{GAME.tag}</span>
+              </div>
+              <WorkShot kind="game" />
+            </article>
           </div>
+          <ul className="work-lines">
+            {WORK_LINES.map((w) => (
+              <li key={w.name}>
+                <strong>{w.name}</strong> {w.body} <span>Walked through on your call.</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
