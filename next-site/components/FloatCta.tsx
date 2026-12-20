@@ -13,17 +13,18 @@ export default function FloatCta() {
     // The work section ends in two short lines of prose. The bubble sits on the
     // bottom edge of the viewport, so it cut the last line off; hide it whenever
     // the work section crosses the bubble's band.
-    const work = document.querySelector<HTMLElement>("#work");
+    const prose = ["#work", "#shops", "#diagnostic"]
+      .map((id) => document.querySelector<HTMLElement>(id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
     const update = () => {
       const past = hero.getBoundingClientRect().bottom < 80;
-      let overWork = false;
-      if (work) {
-        const band = window.innerHeight - 90;
-        const r = work.getBoundingClientRect();
-        overWork = r.top < band && r.bottom > band;
-      }
-      bubble.classList.toggle("is-on", past && !overWork);
+      const band = window.innerHeight - 90;
+      const overProse = prose.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < band && r.bottom > band;
+      });
+      bubble.classList.toggle("is-on", past && !overProse);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

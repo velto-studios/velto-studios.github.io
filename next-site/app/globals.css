@@ -738,6 +738,7 @@ img { max-width: 100%; height: auto; }
 .sprint-card .card-kicker { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 800; color: var(--accent); margin: 0 0 12px; }
 .sprint-card h3 { font-size: 24px; letter-spacing: -0.025em; margin: 0 0 6px; }
 .sprint-card .card-sub { font-size: 14.5px; color: var(--muted); margin: 0 0 20px; }
+.sprint-card .card-india { margin: -12px 0 20px; font-size: 13px; color: #7b8aa2; }
 .sprint-card .card-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 11px; }
 .sprint-card .card-list li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; color: var(--ink); line-height: 1.45; }
 .sprint-card .card-list svg { color: var(--accent); margin-top: 2px; }
@@ -948,6 +949,27 @@ textarea { min-height: 120px; resize: vertical; }
 }
 .wa-float.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
+
+/* shops that take orders by message */
+.shops-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.shop-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 24px;
+}
+.shop-card h3 { font-size: 19px; line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 10px; }
+.shop-card p { margin: 0; color: #4b5c7a; font-size: 15px; line-height: 1.62; }
+.shops-proof { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
+.shops-proof p { margin: 0 0 20px; color: #4b5c7a; font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.shops-proof p a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.shops-proof .btn:not(.secondary) { color: #fff; }
+.shops-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 980px) { .shops-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .shop-card { padding: 22px 20px; }
+  .shops-actions .btn { flex: 1 1 100%; justify-content: center; }
+}
 
 /* services number + fit grid */
 .svc-n { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.16em; margin-right: 10px; }

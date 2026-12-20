@@ -495,11 +495,75 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="block shops" id="shops">
+        <div className="container">
+          <div className="section-head">
+            <p className="section-tag">
+              <b>03</b> For businesses that take orders by message
+            </p>
+            <h2 className="display">
+              If people have to message you to buy, everyone who does not message you is a sale you
+              never saw.
+            </h2>
+            <p className="section-intro">
+              A lot of the businesses we hear from take orders by phone, in the DMs, or through a form
+              somebody has to sit and answer. It works, until it does not: whoever is on shift answers,
+              the messages come in after closing, and the person who asked at nine at night buys
+              somewhere else. We build the thing that takes the order without you.
+            </p>
+          </div>
+          <div className="shops-grid">
+            <div className="shop-card">
+              <h3>An online shop that takes the money</h3>
+              <p>
+                Your products with photos and prices, card payment, delivery or collection, and one
+                order list that tells you what to make, pack and post. Built so the person packing the
+                box does not need you standing next to them.
+              </p>
+            </div>
+            <div className="shop-card">
+              <h3>A booking system that fills the diary</h3>
+              <p>
+                For tables, appointments and collection slots. Customers see what is actually free,
+                they get a confirmation without you typing one, and a reminder goes out before the
+                slot so the no-shows drop.
+              </p>
+            </div>
+            <div className="shop-card">
+              <h3>An assistant that answers the questions you answer all day</h3>
+              <p>
+                Opening hours, delivery charges, whether you have it in stock, where to park. It
+                answers those, and it passes the real enquiries to you with the details already
+                written down.
+              </p>
+            </div>
+          </div>
+          <div className="shops-proof">
+            <p>
+              You can see the work before you talk to anyone. <a href="/chauraha/">Play CHAURAHA in
+              your browser</a>: it is ours, it runs on a phone, and nothing needs installing.
+            </p>
+            <div className="shops-actions">
+              <Link className="btn" href="/contact">
+                Tell us how you take orders now
+                <svg className="arw" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" />
+                </svg>
+              </Link>
+              <a className="btn secondary" href="#diagnostic">
+                Not sure what you need?
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="block steps" id="how">
         <div className="container">
           <div className="section-head">
             <p className="section-tag">
-              <b>03</b> How the sprint works
+              <b>04</b> How the sprint works
             </p>
             <h2 className="display">Four steps, one fixed price.</h2>
           </div>
@@ -519,7 +583,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <p className="section-tag">
-              <b>04</b> What we build for you
+              <b>05</b> What we build for you
             </p>
             <h2 className="display">One team, six kinds of work.</h2>
             <p className="section-intro">
@@ -566,7 +630,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <p className="section-tag">
-              <b>05</b> Start with a Launch Sprint
+              <b>06</b> Start with a Launch Sprint
             </p>
             <h2 className="display">You buy one finished milestone first.</h2>
             <p className="section-intro">
@@ -657,10 +721,82 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="block alt diagnostic" id="diagnostic">
+        <div className="container">
+          <div className="section-head">
+            <p className="section-tag">
+              <b>07</b> Start smaller
+            </p>
+            <h2 className="display">Not ready for a build? Start with the diagnostic.</h2>
+            <p className="section-intro">
+              A written look at the three things that decide whether a stranger buys from you: your
+              shop, the places people find you, and your socials. You get a score, the reasoning behind
+              it, and the order to fix things in. Then you decide whether the bigger job is worth
+              doing.
+            </p>
+          </div>
+          <div className="offer-body">
+            <div className="offer-copy">
+              <p>
+                We read the shop the way a customer does, on a phone, starting from a search. Then we
+                write down what we found, in words you can act on without hiring anyone.
+              </p>
+              <ul>
+                <li>
+                  <strong>A score out of 100</strong> for the shop, the listings and the socials, with
+                  the single line on each that cost you the most points.
+                </li>
+                <li>
+                  <strong>A findings report.</strong> What we checked, what we saw, and which of it is
+                  costing you orders rather than just looking untidy.
+                </li>
+                <li>
+                  <strong>A scorecard you keep.</strong> Run it again next quarter yourself and see
+                  whether the number moved.
+                </li>
+                <li>
+                  <strong>A phased roadmap.</strong> What to fix first, what can wait, and what to
+                  leave alone.
+                </li>
+              </ul>
+              <p>
+                We start none of it without your say so. Anything on the roadmap we can build, we quote
+                separately, and you approve that quote before we begin.
+              </p>
+            </div>
+            <aside className="sprint-card">
+              <p className="card-kicker">Growth diagnostic</p>
+              <h3>A written audit, scored out of 100</h3>
+              <p className="card-sub">USD 500, fixed. Paid once.</p>
+              <p className="card-india">In India, 2,500 INR.</p>
+              <ul className="card-list">
+                {[
+                  "The findings report",
+                  "The scorecard",
+                  "The phased roadmap",
+                ].map((t) => (
+                  <li key={t}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m4 12.5 5 5L20 6.5" />
+                    </svg>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="btn" href="/contact">
+                Start with the diagnostic
+              </Link>
+              <p className="card-note">The report is yours whether or not you hire us.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section className="block founder" id="founder">
         <div className="container">
           <p className="section-tag">
-            <b>06</b> A note from the founder
+            <b>08</b> A note from the founder
           </p>
           <blockquote>
             I freelanced for two to three years and finished my M.Tech coursework before I founded
@@ -679,7 +815,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <p className="section-tag">
-              <b>07</b> Questions
+              <b>09</b> Questions
             </p>
             <h2 className="display">Answered straight.</h2>
           </div>
