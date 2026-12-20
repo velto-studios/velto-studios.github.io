@@ -52,6 +52,14 @@ const WORK = [
     tag: "Walked through on your call",
     shot: "map" as const,
   },
+  {
+    n: "03",
+    name: "CHAURAHA, a browser game",
+    body: "A first-person horror game set at a village crossroads after midnight. Free to play, runs in the browser, nothing to install. Built with three.js.",
+    tag: "Play it now, free",
+    href: "/chauraha/",
+    shot: "game" as const,
+  },
 ];
 
 const SERVICES = [
@@ -252,7 +260,21 @@ function LeakPanel() {
 }
 
 /** Abstract interface illustration for a work panel. Not a client screenshot. */
-function WorkShot({ kind }: { kind: "assistant" | "map" }) {
+function WorkShot({ kind }: { kind: "assistant" | "map" | "game" }) {
+  if (kind === "game") {
+    return (
+      <div className="work-shot work-shot-game">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/chauraha.png"
+          alt="CHAURAHA title screen: a village crossroads at night with the words A Velto Studios Game"
+          width={1200}
+          height={750}
+          loading="lazy"
+        />
+      </div>
+    );
+  }
   if (kind === "assistant") {
     return (
       <div className="work-shot" aria-hidden="true">
@@ -443,10 +465,11 @@ export default function HomePage() {
             <p className="section-tag">
               <b>02</b> Selected work you can inspect
             </p>
-            <h2 className="display">Built, running, and open on a call.</h2>
+            <h2 className="display">Built, running, and open to inspection.</h2>
             <p className="section-intro">
-              We name clients and publish numbers only with written permission. Until a client grants
-              that permission, we show you the work itself and we walk you through it on your call.
+              We name clients and publish numbers only with written permission, so we show you the
+              work itself. One of these you can play in your browser right now, and we walk you
+              through the rest on your call.
             </p>
           </div>
           <div className="work-list">
@@ -456,6 +479,14 @@ export default function HomePage() {
                   <span className="work-n">{w.n}</span>
                   <h3>{w.name}</h3>
                   <p>{w.body}</p>
+                  {"href" in w && w.href ? (
+                    <a className="btn work-play" href={w.href}>
+                      Play CHAURAHA
+                      <svg className="arw" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" />
+                      </svg>
+                    </a>
+                  ) : null}
                   <span className="work-tag">{w.tag}</span>
                 </div>
                 <WorkShot kind={w.shot} />

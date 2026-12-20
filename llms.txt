@@ -10,6 +10,8 @@ Velto Studios works from Kanpur, India with clients in the US, UK, EU, Canada, A
 - [Start a project](https://velto-studios.github.io/contact): the enquiry form (company, contact, service, budget band, timeline, the problem in the client's words).
 - [Privacy](https://velto-studios.github.io/privacy): what the site collects and why.
 
+- [CHAURAHA](https://velto-studios.github.io/chauraha/): a short first-person horror game set at a village crossroads after midnight, free to play in the browser.
+
 ## Contact
 
 - Email: sparkstudios763@gmail.com

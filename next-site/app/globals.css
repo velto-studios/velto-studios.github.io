@@ -524,6 +524,10 @@ img { max-width: 100%; height: auto; }
 }
 .work-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
+.work-shot-game { overflow: hidden; border-radius: 16px; }
+.work-shot-game img { display: block; width: 100%; height: auto; }
+.work-body .work-play { display: flex; width: fit-content; margin: 0 0 18px; }
+
 /* UI illustrations inside work panels */
 .work-shot {
   position: relative;
