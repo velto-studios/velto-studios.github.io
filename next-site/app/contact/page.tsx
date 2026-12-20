@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ANON_KEY, BOOKING_URL, INTAKE_TOKEN, NOTIFY_URL, SUPABASE_URL } from "@/lib/site-config";
+import { ANON_KEY, BOOKING_URL, COMPANY_EMAIL, INTAKE_TOKEN, NOTIFY_URL, SUPABASE_URL } from "@/lib/site-config";
 
 const BUDGET_BANDS = ["Under $600", "$600-$1,500", "$1,500-$5,000", "$5,000+"] as const;
 const TIMELINES = ["Within 2 weeks", "2-4 weeks", "1-3 months", "Just exploring"] as const;
@@ -122,8 +122,10 @@ export default function ContactPage() {
       setCountry("");
       setProblem("");
       setConsent(false);
-    } catch (ex) {
-      setError(ex instanceof Error ? ex.message : "Submission failed. Please email us instead.");
+    } catch {
+      // Never surface the browser's or the API's own error text: "Failed to fetch"
+      // tells a visitor nothing and gives them no next step.
+      setError(`We could not send that just now. Please try again, or email ${COMPANY_EMAIL}.`);
     } finally {
       setSending(false);
     }
