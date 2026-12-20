@@ -996,7 +996,8 @@ textarea { min-height: 120px; resize: vertical; }
   .block { padding: 68px 0; }
   .block.tight { padding: 60px 0; }
   .hero-inner { padding-top: 48px; padding-bottom: 52px; }
-  .chips { display: none; }
+  .chips { margin-bottom: 22px; gap: 6px; }
+  .chips li { font-size: 11.5px; padding: 6px 10px; }
   .float-chip { display: none; }
   .hero .lede { font-size: 16.5px; }
   .hero-actions .btn { flex: 1 1 auto; justify-content: center; }

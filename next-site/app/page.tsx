@@ -345,9 +345,9 @@ export default function HomePage() {
               <span className="hl">Then we build the fix.</span>
             </h1>
             <p className="lede">
-              Velto Studios is a growth studio that ships. We start with the leak, the enquiry
-              nobody answered or the follow-up nobody owns, then build the first working version of the
-              fix in one fixed-price sprint.
+              Velto Studios is a growth studio that ships. We find the leak, the enquiry nobody
+              answered or the follow-up nobody owns, then build the fix: a website, a web app, an AI
+              assistant or an automation, delivered in one fixed-price sprint.
             </p>
             <div className="hero-actions">
               <Link className="btn" href="/contact">
@@ -373,7 +373,7 @@ export default function HomePage() {
 
       <section className="roster" aria-label="Partners and teams">
         <div className="container">
-          <p className="roster-label">Partners and teams we have worked with</p>
+          <p className="roster-label">Partners and teams the founder has worked with</p>
         </div>
         <div className="marquee">
           <div className="marquee-track">
