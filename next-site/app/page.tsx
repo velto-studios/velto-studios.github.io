@@ -787,7 +787,7 @@ export default function HomePage() {
               <Link className="btn" href="/contact">
                 Start with the diagnostic
               </Link>
-              <p className="card-note">The report is yours whether or not you hire us.</p>
+              <p className="card-note">You keep the report whether or not you hire us afterwards.</p>
             </aside>
           </div>
         </div>
