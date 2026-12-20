@@ -769,7 +769,7 @@ export default function HomePage() {
               <p className="card-kicker">Growth diagnostic</p>
               <h3>A written audit, scored out of 100</h3>
               <p className="card-sub">USD 500, fixed. Paid once.</p>
-              <p className="card-india">In India, 2,500 INR.</p>
+              <p className="card-india">In India, 5,000 INR.</p>
               <ul className="card-list">
                 {[
                   "The findings report",
