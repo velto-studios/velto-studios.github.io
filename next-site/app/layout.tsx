@@ -105,6 +105,7 @@ const orgJsonLd = {
           "Mobile apps",
           "Integrations & dashboards",
           "Social media marketing",
+          "Video editing",
           "Maintenance",
         ].map((name) => ({
           "@type": "Offer",
@@ -125,6 +126,7 @@ const SERVICE_LINKS = [
   "Mobile apps",
   "Integrations & dashboards",
   "Social media marketing",
+  "Video editing",
   "Maintenance",
 ];
 

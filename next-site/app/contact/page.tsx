@@ -19,6 +19,7 @@ const SERVICES = [
   "API integration",
   "Data / dashboard",
   "Social media marketing",
+  "Video editing",
   "Maintenance",
   "Not sure yet",
 ] as const;

@@ -80,6 +80,11 @@ const SERVICES = [
     icon: "broadcast",
   },
   {
+    title: "Video editing",
+    body: "We cut the footage you already have: the pacing, the captions, the vertical versions for Reels, TikTok and Shorts, and one long recording turned into a set of clips.",
+    icon: "video",
+  },
+  {
     title: "Integrations & dashboards",
     body: "Your tools connected end to end through their APIs, with the dashboards that show the numbers you run the business by.",
     icon: "chart",
@@ -168,6 +173,13 @@ function Icon({ name }: { name: string }) {
         <svg {...common}>
           <path d="M4 20V4M4 20h16" />
           <path d="M8 16v-4M12.5 16V8M17 16v-6" />
+        </svg>
+      );
+    case "video":
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <path d="m10 9 5 3-5 3V9Z" />
         </svg>
       );
     default:
@@ -585,7 +597,7 @@ export default function HomePage() {
             <p className="section-tag">
               <b>05</b> What we build for you
             </p>
-            <h2 className="display">One team, six kinds of work.</h2>
+            <h2 className="display">One team, seven kinds of work.</h2>
             <p className="section-intro">
               You come with one problem. We tell you which of these actually fixes it, and we say so
               when the answer is none of them.
