@@ -13,25 +13,25 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://velto-studios.github.io"),
   title: {
-    default: "Velto Studios — we find where you lose customers, then build the fix",
-    template: "%s — Velto Studios",
+    default: "Velto Studios LLP — we find where you lose customers, then build the fix",
+    template: "%s — Velto Studios LLP",
   },
   description:
     "Velto Studios is a growth studio that ships: we find where your business loses customers, then build the working fix in one fixed-price sprint. Web apps, AI assistants and automations for businesses in the US, UK, EU, Canada, Australia, UAE and Singapore.",
   alternates: { canonical: "https://velto-studios.github.io/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Velto Studios — we find where you lose customers, then build the fix",
+    title: "Velto Studios LLP — we find where you lose customers, then build the fix",
     description: "Launch weeks earlier than hiring. You approve the written scope, and we hand you a tested milestone.",
     type: "website",
     url: "https://velto-studios.github.io/",
-    siteName: "Velto Studios",
+    siteName: "Velto Studios LLP",
     locale: "en_GB",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Velto Studios" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velto Studios — we find where you lose customers, then build the fix",
+    title: "Velto Studios LLP — we find where you lose customers, then build the fix",
     description: "Launch weeks earlier than hiring. You approve the written scope, and we hand you a tested milestone.",
     images: ["/og-image.png"],
   },
@@ -54,8 +54,8 @@ const orgJsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE}/#organization`,
-      name: "Velto Studios",
-      alternateName: "Velto",
+      name: "Velto Studios LLP",
+      alternateName: "Velto Studios",
       url: `${SITE}/`,
       logo: {
         "@type": "ImageObject",
@@ -86,14 +86,14 @@ const orgJsonLd = {
       "@type": "WebSite",
       "@id": `${SITE}/#website`,
       url: `${SITE}/`,
-      name: "Velto Studios",
+      name: "Velto Studios LLP",
       inLanguage: "en",
       publisher: { "@id": `${SITE}/#organization` },
     },
     {
       "@type": "ProfessionalService",
       "@id": `${SITE}/#service`,
-      name: "Velto Studios",
+      name: "Velto Studios LLP",
       url: `${SITE}/`,
       parentOrganization: { "@id": `${SITE}/#organization` },
       hasOfferCatalog: {
@@ -141,7 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/velto-mark.svg" alt="" width={32} height={32} />
               <span className="brand-name">
-                Velto <span>Studios</span>
+                Velto <span>Studios</span> <em>LLP</em>
               </span>
             </Link>
             <nav className="site-nav" aria-label="Main">
@@ -177,7 +177,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/assets/velto-mark.svg" alt="" width={30} height={30} />
                   <span>
-                    Velto <span>Studios</span>
+                    Velto <span>Studios</span> <em>LLP</em>
                   </span>
                 </div>
                 <p className="footer-about">
@@ -238,7 +238,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
             <div className="footer-bottom">
-              <span>© {new Date().getFullYear()} Velto Studios · Kanpur, India</span>
+              <span>© {new Date().getFullYear()} Velto Studios LLP · Kanpur, India</span>
               <span>
                 <Link href="/privacy">Privacy</Link> · <Link href="/contact">Contact</Link>
               </span>

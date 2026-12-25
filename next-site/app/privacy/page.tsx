@@ -7,11 +7,11 @@ export const metadata: Metadata = {
     "What Velto Studios collects through this website's contact form, why, and how to reach us about your data.",
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy — Velto Studios",
+    title: "Privacy — Velto Studios LLP",
     description:
       "What Velto Studios collects through this website's contact form, why, and how to reach us about your data.",
     url: "/privacy",
-    siteName: "Velto Studios",
+    siteName: "Velto Studios LLP",
     type: "website",
   },
 };
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     <div className="container legal">
       <div className="page-head">
         <h1>Privacy</h1>
-        <p>Velto Studios (Kanpur, India) respects your privacy. This page explains what this website collects.</p>
+        <p>Velto Studios LLP (Kanpur, India) respects your privacy. This page explains what this website collects.</p>
       </div>
       <h2>What we collect</h2>
       <p>

@@ -1,4 +1,4 @@
-# Velto Studios
+# Velto Studios LLP
 
 > Velto Studios is a growth studio that finds where a business loses customers, then builds the working fix in one fixed-price sprint: web apps, AI assistants, automations, integrations, dashboards and short-form video editing.
 
@@ -7,7 +7,7 @@ Velto Studios works from Kanpur, India with clients in the US, UK, EU, Canada, A
 ## Pages
 
 - [Home](https://velto-studios.github.io/): what the studio does, how a sprint runs, the seven kinds of work, and answers to common questions.
-- [Start a project](https://velto-studios.github.io/contact): a twenty-minute video call you can book yourself, or the enquiry form (company, contact, service, budget band, timeline, the problem in the client's words).
+- [Start a project](https://velto-studios.github.io/contact): the enquiry form (company, contact, service, budget band, timeline, the problem in the client's words).
 - [Privacy](https://velto-studios.github.io/privacy): what the site collects and why.
 
 - [CHAURAHA](https://velto-studios.github.io/chauraha/): a short first-person horror game set at a village crossroads after midnight, free to play in the browser.
@@ -16,4 +16,3 @@ Velto Studios works from Kanpur, India with clients in the US, UK, EU, Canada, A
 
 - Email: sparkstudios763@gmail.com
 - Enquiries: https://velto-studios.github.io/contact
-- Book a twenty-minute call: https://calendar.app.google/tbVprgWopW87rTo76

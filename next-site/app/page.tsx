@@ -819,7 +819,7 @@ export default function HomePage() {
             You work with one named point of contact, you approve a written scope before we build, and
             you test a finished milestone at handover. We keep that model on every engagement.
           </p>
-          <p className="founder-sig">Founder, Velto Studios</p>
+          <p className="founder-sig">Founder, Velto Studios LLP</p>
         </div>
       </section>
 
