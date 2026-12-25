@@ -2,7 +2,7 @@
 // which is what GitHub Pages serves for velto-studios.github.io.
 // Usage: npm install (first time), then npm run build:site
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,4 +37,21 @@ for (const name of ["contact", "privacy"]) {
   mkdirSync(dir, { recursive: true });
   cpSync(join(repoRoot, `${name}.html`), join(dir, "index.html"));
 }
+// The About page is hand-maintained in the repo root and links the built
+// stylesheet by its content hash. Re-point it after every build, otherwise it
+// 404s the moment the CSS changes.
+const cssDir = join(repoRoot, "_next", "static", "css");
+const cssFiles = existsSync(cssDir) ? readdirSync(cssDir).filter((f) => f.endsWith(".css")) : [];
+if (cssFiles.length === 1) {
+  const aboutPath = join(repoRoot, "about", "index.html");
+  if (existsSync(aboutPath)) {
+    const before = readFileSync(aboutPath, "utf8");
+    const after = before.replace(/_next\/static\/css\/[a-z0-9]+\.css/g, `_next/static/css/${cssFiles[0]}`);
+    if (after !== before) {
+      writeFileSync(aboutPath, after);
+      console.log(`About page stylesheet re-pointed to ${cssFiles[0]}`);
+    }
+  }
+}
+
 console.log(`Published static export from ${outDir} to ${repoRoot}`);
